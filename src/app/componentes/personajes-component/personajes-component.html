@@ -1,0 +1,145 @@
+<div class="personajes-container p-4">
+
+  <!-- TÍTULO -->
+  <div class="text-center mb-5">
+    <h2 class="personajes-title">Personajes</h2>
+    <hr class="title-divider mx-auto">
+  </div>
+
+  <!-- GRID DE PERSONAJES -->
+  <div class="row g-4">
+
+    <div
+      class="col-12 col-sm-6 col-md-4 col-lg-3"
+      *ngFor="let p of personajes">
+
+      <div class="personaje-card h-100">
+
+        <!-- IMAGEN -->
+        <div class="personaje-image-container">
+          <img
+            [src]="p.image"
+            [alt]="p.name"
+            class="personaje-image">
+
+          <!-- OVERLAY -->
+          <div class="personaje-overlay">
+            <button
+              class="btn btn-primary"
+              [routerLink]="['/personaje', p.id]">
+              Ver detalles
+            </button>
+          </div>
+        </div>
+
+        <!-- CONTENIDO -->
+        <div class="p-3">
+
+          <!-- NOMBRE -->
+          <h3 class="personaje-name text-center">
+            {{ p.name }}
+          </h3>
+
+          <!-- INFO GENERAL -->
+          <div class="personaje-info mb-3">
+            <div class="info-item">
+              <span class="info-label">Raza</span>
+              <span class="info-value">{{ p.race }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Género</span>
+              <span class="info-value">{{ p.gender }}</span>
+            </div>
+
+            <div class="info-item">
+              <span class="info-label">Afiliación</span>
+              <span class="info-value">{{ p.affiliation }}</span>
+            </div>
+          </div>
+
+          <!-- KI -->
+          <div class="ki-info mb-3">
+            <div class="ki-item">
+              <span class="ki-label">Ki</span>
+              <span class="ki-value">{{ p.ki }}</span>
+            </div>
+
+            <div class="ki-item">
+              <span class="ki-label">Ki Máx</span>
+              <span class="ki-value">{{ p.maxKi }}</span>
+            </div>
+          </div>
+
+          <!-- DESCRIPCIÓN -->
+          <p class="personaje-description mb-3">
+            {{ p.description | slice:0:120 }}...
+          </p>
+
+          <!-- PLANETA (SI EXISTE) -->
+          <div
+            class="origin-planet mb-3"
+            *ngIf="p.originPlanet">
+
+            <div class="origin-title">
+              Planeta de origen
+            </div>
+
+            <div class="origin-info">
+              <span class="origin-name">
+                {{ p.originPlanet.name }}
+              </span>
+
+              <span
+                class="origin-status"
+                [ngClass]="{ 'destroyed': p.originPlanet.isDestroyed }">
+                {{ p.originPlanet.isDestroyed ? 'Destruido' : 'Activo' }}
+              </span>
+            </div>
+          </div>
+
+          <!-- TRANSFORMACIONES -->
+          <div
+            class="transformations"
+            *ngIf="p.transformations?.length > 0">
+
+            <div class="transformations-title">
+              Transformaciones
+            </div>
+
+            <div class="transformations-list">
+              <div
+                class="transformation-badge"
+                *ngFor="let t of p.transformations">
+
+                <img
+                  [src]="t.image"
+                  [alt]="t.name"
+                  class="trans-img">
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGINACIÓN -->
+  <div class="text-center mt-5">
+    <button
+      class="btn btn-secondary me-3"
+      (click)="anterior()"
+      [disabled]="!links?.previous">
+      Página anterior
+    </button>
+
+    <button
+      class="btn btn-secondary"
+      (click)="siguiente()"
+      [disabled]="!links?.next">
+      Página siguiente
+    </button>
+  </div>
+
+</div>

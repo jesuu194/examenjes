@@ -1,0 +1,154 @@
+<div class="detalles-container">
+
+  <div class="container">
+    <div class="row justify-content-center">
+
+      <div class="col-12">
+        <div class="detalles-card row g-0">
+
+          <!-- COLUMNA IZQUIERDA: IMAGEN -->
+          <div class="col-md-5 imagen-wrapper">
+            <img
+              [src]="personaje.image"
+              [alt]="personaje.name"
+              class="personaje-imagen">
+
+            <div class="imagen-overlay">
+              <h3 class="nombre-grande">{{ personaje.name }}</h3>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: INFO -->
+          <div class="col-md-7 p-4">
+
+            <!-- HEADER -->
+            <div class="detalles-header mb-4">
+              <h2 class="detalles-titulo">{{ personaje.name }}</h2>
+              <p class="detalles-subtitulo">
+                {{ personaje.race }} · {{ personaje.gender }} · {{ personaje.affiliation }}
+              </p>
+            </div>
+
+            <!-- GRID INFO -->
+            <div class="info-grid mb-4">
+              <div class="info-box">
+                <span class="info-label">Género</span>
+                <span class="info-dato">{{ personaje.gender }}</span>
+              </div>
+
+              <div class="info-box">
+                <span class="info-label">Raza</span>
+                <span class="info-dato">{{ personaje.race }}</span>
+              </div>
+
+              <div class="info-box">
+                <span class="info-label">Afiliación</span>
+                <span class="info-dato">{{ personaje.affiliation }}</span>
+              </div>
+            </div>
+
+            <!-- KI -->
+            <div class="ki-section mb-4">
+
+              <div class="ki-bar-container">
+                <div class="ki-bar-label">
+                  <span>Ki Actual</span>
+                  <span class="ki-value">{{ personaje.ki }}</span>
+                </div>
+                <div class="ki-progress">
+                  <div
+                    class="ki-bar"
+                    [style.width.%]="(personaje.ki / personaje.maxKi) * 100">
+                  </div>
+                </div>
+              </div>
+
+              <div class="ki-bar-container">
+                <div class="ki-bar-label">
+                  <span>Ki Máximo</span>
+                  <span class="ki-value">{{ personaje.maxKi }}</span>
+                </div>
+                <div class="ki-progress">
+                  <div class="ki-bar ki-bar-max" style="width: 100%"></div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- DESCRIPCIÓN -->
+            <div class="descripcion-section mb-4">
+              <h4 class="seccion-titulo">Descripción</h4>
+              <p class="descripcion-texto">
+                {{ personaje.description }}
+              </p>
+            </div>
+
+            <!-- PLANETA -->
+            <div class="planeta-section mb-4" *ngIf="personaje.originPlanet">
+              <h4 class="seccion-titulo">Planeta de Origen</h4>
+
+              <div class="planeta-card">
+                <div class="planeta-info">
+                  <h5 class="planeta-nombre">
+                    {{ personaje.originPlanet.name }}
+                  </h5>
+
+                  <p class="planeta-descripcion">
+                    {{ personaje.originPlanet.description }}
+                  </p>
+
+                  <span
+                    class="planeta-estado"
+                    [ngClass]="{ 'destruido': personaje.originPlanet.isDestroyed }">
+                    {{ personaje.originPlanet.isDestroyed ? 'Destruido' : 'Activo' }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TRANSFORMACIONES -->
+            <div
+              class="transformaciones-section"
+              *ngIf="personaje.transformations?.length > 0">
+
+              <h4 class="seccion-titulo">Transformaciones</h4>
+
+              <div class="transformaciones-grid">
+                <div
+                  class="transformacion-item"
+                  *ngFor="let t of personaje.transformations">
+
+                  <div class="transformacion-card">
+                    <img
+                      [src]="t.image"
+                      [alt]="t.name"
+                      class="transformacion-imagen">
+
+                    <h6 class="transformacion-nombre">
+                      {{ t.name }}
+                    </h6>
+
+                    <p class="transformacion-ki">
+                      Ki: {{ t.ki }}
+                    </p>
+                  </div>
+
+                </div>
+              </div>
+
+            </div>
+
+            <!-- BOTÓN VOLVER -->
+            <div class="mt-4 text-center">
+              <button class="btn btn-start" routerLink="/personajes">
+                Volver al listado
+              </button>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
